@@ -143,7 +143,9 @@ const PagePlay = (() => {
     // ── Piano ────────────────────────────────────────────────────────────
     keyboard = Keyboard.create({
       container: '#play-piano',
-      low: 36, high: 84,
+      low: 48, high: 84,
+      showLegend: false,
+      maxHeight: () => Math.max(120, Math.min(window.innerHeight * 0.36, 280)),
       onPress:   m => MIDI.virtualNoteOn(m),
       onRelease: m => MIDI.virtualNoteOff(m),
     });
@@ -163,6 +165,7 @@ const PagePlay = (() => {
       bound = true;
     }
     keyboard.setPlaying(MIDI.getSounding());
+    keyboard.setCaption(describe(MIDI.getSounding()));
   }
 
   // Debounce notation re-renders so rapid arpeggios don't cause flicker
@@ -173,9 +176,20 @@ const PagePlay = (() => {
     }, 80);
   }
 
+  // Name what's being played, in plain words, above the keys
+  function describe(sounding) {
+    if (sounding.size === 0) return '<span class="step" style="margin:0">Play anything — the chord name shows here</span>';
+    const sorted = [...sounding.keys()].sort((a, b) => a - b);
+    const det = sounding.size >= 2 ? Theory.detectChord(sounding) : null;
+    if (!det) return `<span class="notes">${sorted.map(m => keyboard.noteName(m)).join(' · ')}</span>`;
+    const tg = Keyboard.chordTargets(sorted, det.root, Theory.preferFlat(det.root));
+    return `You're playing <b>${Theory.chordName(det)}</b> <span class="notes">${tg.map(t => t.name + ' ' + t.role).join(' · ')}</span>`;
+  }
+
   function onChange(sounding) {
     if (!keyboard) return;
     keyboard.setPlaying(sounding);
+    keyboard.setCaption(describe(sounding));
     scheduleNotation(sounding);
   }
 

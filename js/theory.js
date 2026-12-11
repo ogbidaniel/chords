@@ -123,7 +123,8 @@ const Theory = (() => {
   // Detection — voicing-invariant pitch-class recognition
   function detectChord(midiNotes) {
     if (!midiNotes || midiNotes.size < 2) return null;
-    const sortedMidi = [...midiNotes].sort((a, b) => a - b);
+    // Accepts a Set/array of MIDI numbers or MIDI.getSounding()'s Map<midi, velocity>
+    const sortedMidi = (midiNotes instanceof Map ? [...midiNotes.keys()] : [...midiNotes]).sort((a, b) => a - b);
     const playedPcs = new Set(sortedMidi.map(m => mod12(m)));
     const bassPc = mod12(sortedMidi[0]);
 

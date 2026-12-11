@@ -6,19 +6,21 @@ const Atmosphere = (() => {
 
   // ── Colours ───────────────────────────────────────────────────────────────
   // Brightened for screen-blending on near-black. Hues match the --pc-* keys.
+  // Muted, low-chroma tones: brass, slate, sage, plum — a dim room, not a
+  // light show. Neighbouring fifths still get neighbouring tones.
   const PC_RGB = [
-    [240,  70,  70],   //  0  C   red
-    [200,  40, 120],   //  1  C#  magenta
-    [240, 130,  30],   //  2  D   orange
-    [110,  70, 210],   //  3  Eb  indigo
-    [245, 215,  50],   //  4  E   yellow
-    [235,  80, 140],   //  5  F   rose
-    [ 60, 185,  75],   //  6  F#  green
-    [245, 150,  25],   //  7  G   amber
-    [ 40, 130, 230],   //  8  Ab  blue
-    [250, 175,  45],   //  9  A   gold
-    [145,  50, 200],   // 10  Bb  purple
-    [110, 200, 120],   // 11  B   spring green
+    [150, 122,  78],   //  0  C   brass
+    [108,  92, 118],   //  1  C#  plum
+    [140, 112,  84],   //  2  D   bronze
+    [ 88, 102, 128],   //  3  Eb  slate
+    [146, 132,  94],   //  4  E   wheat
+    [126, 100, 102],   //  5  F   rosewood
+    [ 92, 116, 106],   //  6  F#  sage
+    [152, 124,  82],   //  7  G   brass
+    [ 84, 104, 132],   //  8  Ab  slate blue
+    [146, 128,  88],   //  9  A   old gold
+    [102,  94, 126],   // 10  Bb  dusk
+    [ 98, 122, 112],   // 11  B   sage
   ];
 
   // ── Blob layout — circle-of-fifths order around an ellipse ────────────────
@@ -67,7 +69,7 @@ const Atmosphere = (() => {
   // ── Animation loop ────────────────────────────────────────────────────────
   function frame() {
     // Near-black base every frame
-    ctx.fillStyle = '#08080d';
+    ctx.fillStyle = '#0f1012';
     ctx.fillRect(0, 0, W, H);
 
     ctx.globalCompositeOperation = 'screen';

@@ -40,7 +40,7 @@ const PageScalesDrill = (() => {
     notation = Notation.create({ container: shell.staffContainer });
     keyboard = Keyboard.create({
       container: shell.keyboardContainer,
-      low: 36, high: 84,
+      low: 48, high: 84,
       onPress: m => MIDI.virtualNoteOn(m),
       onRelease: m => MIDI.virtualNoteOff(m),
     });
@@ -59,6 +59,14 @@ const PageScalesDrill = (() => {
     if (!notation) return;
     const out = notation.renderScale(tonicPc, mode, currentOctave);
     if (out) scaleMidiCurrent = out.midis;
+    const midis = out ? out.midis : Theory.scaleMidi(tonicPc, mode, currentOctave);
+    if (keyboard && midis.length) {
+      const useFlats = Keyboard.keyUsesFlats(tonicPc, mode !== 'major');
+      const tg = Keyboard.scaleTargets(midis, useFlats);
+      keyboard.setTargets(tg);
+      keyboard.setCaption(Keyboard.playCaption(`${tg[0].name} ${mode === 'major' ? 'major' : 'minor'} scale`, tg.slice(0, 7)));
+      keyboard.setHint('Numbers = scale degree: 1 is the home note of the key, then count up');
+    }
   }
 
   function onChange(sounding) {

@@ -12,6 +12,9 @@ const PageProgressionsDrill = (() => {
   let pageIdx = 0;
   const CHORDS_PER_PAGE = 4;
   let cachedData = null;
+  let pageChordMidis = [];   // voiced chords on the current page (from notation)
+  let cursor = 0;            // which chord the keyboard is pointing at
+  let advanceOnRelease = false;
 
   async function render(params, mainEl) {
     if (!cachedData) {
@@ -58,6 +61,7 @@ const PageProgressionsDrill = (() => {
     keyboard = Keyboard.create({
       container: shell.keyboardContainer,
       low: 36, high: 84,
+      maxHeight: 220,
       onPress: m => MIDI.virtualNoteOn(m),
       onRelease: m => MIDI.virtualNoteOff(m),
     });
@@ -122,6 +126,10 @@ const PageProgressionsDrill = (() => {
     const end = Math.min(start + CHORDS_PER_PAGE, realizedChords.length);
     const slice = realizedChords.slice(start, end);
     notation.renderProgression(slice, tonicPc, 3);
+    pageChordMidis = slice.map(c => voice(c, 3));
+    cursor = 0;
+    advanceOnRelease = false;
+    paintTarget();
 
     const indicator = document.getElementById('prog-page-indicator');
     if (indicator) {
@@ -130,8 +138,46 @@ const PageProgressionsDrill = (() => {
     }
   }
 
+  // Same voicing the staff draws (notation.renderProgression): root in the
+  // bass clef, 3rd + 7th an octave up in the treble.
+  function voice(c, octave) {
+    const t = Theory.CHORD_TYPES[c.type];
+    let bass = 12 * octave + (c.rootPc % 12);
+    if (bass < 36) bass += 12;
+    const treble = [bass + 12 + t.thirdInterval];
+    if (t.seventhInterval != null) treble.push(bass + 12 + t.seventhInterval);
+    return { bass, treble, rootPc: c.rootPc, type: c.type };
+  }
+
+  // Point the keyboard at one chord: left-hand root + right-hand 3 & 7,
+  // exactly as written on the staff. Follows along as you play — it never
+  // waits for or blocks on a "right" answer.
+  function paintTarget() {
+    if (!keyboard) return;
+    const c = pageChordMidis[cursor];
+    if (!c) { keyboard.setTargets([]); keyboard.setCaption(''); return; }
+    const useFlats = Keyboard.keyUsesFlats(tonicPc);
+    const tg = Keyboard.chordTargets([c.bass, ...c.treble], c.rootPc, useFlats);
+    keyboard.setTargets(tg);
+    const lh = tg.filter(t => t.midi === c.bass).map(t => t.name).join(' ');
+    const rh = tg.filter(t => t.midi !== c.bass).sort((a, b) => a.midi - b.midi).map(t => t.name).join(' · ');
+    const next = pageChordMidis[(cursor + 1) % pageChordMidis.length];
+    const name = tg.find(t => t.role === 'R').name + Theory.CHORD_TYPES[c.type].label;
+    const nextTg = next ? Keyboard.chordTargets([next.bass], next.rootPc, useFlats) : null;
+    const nextName = next && pageChordMidis.length > 1 ? nextTg[0].name + Theory.CHORD_TYPES[next.type].label : '';
+    keyboard.setCaption(
+      `<span class="step" style="margin:0 8px 0 0">Chord ${cursor + 1} of ${pageChordMidis.length}</span>` +
+      `Play <b>${name}</b> <span class="notes">LH ${lh} &nbsp;|&nbsp; RH ${rh}</span>` +
+      (nextName ? ` <span class="step">then ${nextName}</span>` : ''));
+  }
+
   function onChange(sounding) {
     if (!keyboard || !notation) return;
+    if (advanceOnRelease && sounding.size === 0) {
+      advanceOnRelease = false;
+      cursor = (cursor + 1) % Math.max(1, pageChordMidis.length);
+      paintTarget();
+    }
     keyboard.setPlaying(sounding);
     notation.clearHighlights();
 
@@ -152,6 +198,8 @@ const PageProgressionsDrill = (() => {
         const matchIdx = pageChords.findIndex(c => c.rootPc === det.root && c.type === det.type);
         if (matchIdx >= 0) {
           notation.setChordLabelMatch(matchIdx, true);
+          if (matchIdx !== cursor) { cursor = matchIdx; paintTarget(); }
+          advanceOnRelease = true;
           // Pulse circle
           if (circle) circle.pulseAt(det.root, det.type === 'm7' || det.type === 'm' ? 'minor' : 'major');
           // Light matching notes amber across all played notes that are in this chord's pcs

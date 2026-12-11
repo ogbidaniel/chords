@@ -4,48 +4,48 @@
    ──────────────────────────────────────────────────────────── */
 
 :root {
-  /* Surfaces */
-  --bg-deep:        #08080d;
-  --bg-elev-1:      rgba(255, 255, 255, 0.03);
-  --bg-elev-2:      rgba(255, 255, 255, 0.05);
-  --bg-elev-3:      rgba(255, 255, 255, 0.08);
-  --border-subtle:  rgba(255, 255, 255, 0.07);
-  --border-mid:     rgba(255, 255, 255, 0.13);
-  --border-strong:  rgba(255, 255, 255, 0.22);
+  /* Surfaces — graphite, slightly warm */
+  --bg-deep:        #0f1012;
+  --bg-elev-1:      rgba(255, 250, 240, 0.035);
+  --bg-elev-2:      rgba(255, 250, 240, 0.06);
+  --bg-elev-3:      rgba(255, 250, 240, 0.09);
+  --border-subtle:  rgba(255, 250, 240, 0.08);
+  --border-mid:     rgba(255, 250, 240, 0.14);
+  --border-strong:  rgba(255, 250, 240, 0.24);
 
   /* Text */
-  --ink-bright:     #f5f3ec;
-  --ink-mid:        #b8b4a8;
-  --ink-dim:        #6f6c64;
-  --ink-faint:      #4a4945;
+  --ink-bright:     #ece8df;
+  --ink-mid:        #b3aea3;
+  --ink-dim:        #8a857b;
+  --ink-faint:      #6b675f;
 
-  /* Paper (engraved notation surface) */
-  --paper:          #f4ecd8;
-  --paper-edge:     #d6c9a8;
-  --paper-ink:      #1a1612;
+  /* Notation surface (dark slate, ivory ink) */
+  --paper:          #17191d;
+  --paper-edge:     rgba(255, 250, 240, 0.07);
+  --paper-ink:      #e2ddd2;
 
-  /* States */
-  --hl-match:       #f0b961;     /* amber — match expected */
-  --hl-match-glow:  rgba(240, 185, 97, 0.45);
+  /* One accent: brass. One helper colour: slate blue. */
+  --brass:          #c7a462;
+  --brass-bright:   #e4c584;
+  --brass-glow:     rgba(214, 176, 104, 0.55);
+  --slate:          #7a8fab;
+  --slate-soft:     #c5cfdc;
+  --slate-deep:     #3b4658;
 
-  /* Pitch-class palette (color wheel) — used to tint played keys */
-  --pc-0:  #e53935;  /* C       — red */
-  --pc-1:  #c2185b;  /* Db/C#   — magenta */
-  --pc-2:  #ef6c00;  /* D       — deep orange */
-  --pc-3:  #4527a0;  /* Eb      — indigo */
-  --pc-4:  #fdd835;  /* E       — yellow */
-  --pc-5:  #ec407a;  /* F       — pink */
-  --pc-6:  #2e7d32;  /* F#/Gb   — green */
-  --pc-7:  #f57c00;  /* G       — orange */
-  --pc-8:  #1565c0;  /* Ab      — blue */
-  --pc-9:  #f9a825;  /* A       — gold/yellow-orange */
-  --pc-10: #6a1b9a;  /* Bb      — purple */
-  --pc-11: #66bb6a;  /* B       — light green */
+  /* States (names kept for existing rules) */
+  --hl-match:       var(--brass-bright);
+  --hl-match-glow:  var(--brass-glow);
+  --hl-tint:        rgba(214, 176, 104, 0.08);
+
+  /* Pitch-class colours retired: every played note uses the brass accent */
+  --pc-0: var(--brass); --pc-1: var(--brass); --pc-2: var(--brass); --pc-3: var(--brass);
+  --pc-4: var(--brass); --pc-5: var(--brass); --pc-6: var(--brass); --pc-7: var(--brass);
+  --pc-8: var(--brass); --pc-9: var(--brass); --pc-10: var(--brass); --pc-11: var(--brass);
 
   /* Quality-mapped (drives drift color) */
-  --quality-h:      45;          /* default warm */
-  --quality-s:      18%;
-  --quality-l:      30%;
+  --quality-h:      40;
+  --quality-s:      14%;
+  --quality-l:      24%;
 
   /* Fonts */
   --font-display:   'Cormorant Garamond', Georgia, serif;
@@ -55,18 +55,18 @@
   /* Geometry */
   --sidebar-w:      240px;
   --radius:         8px;
-  --radius-lg:      16px;
+  --radius-lg:      14px;
 
   /* Energy (set by Energy module, 0..1) */
   --energy:         0;
 }
 
 /* Quality-class color hash overrides */
-body.quality-major     { --quality-h: 42;  --quality-s: 32%; --quality-l: 38%; }
-body.quality-dominant  { --quality-h: 28;  --quality-s: 38%; --quality-l: 36%; }
-body.quality-minor     { --quality-h: 232; --quality-s: 28%; --quality-l: 36%; }
-body.quality-half-dim  { --quality-h: 212; --quality-s: 16%; --quality-l: 30%; }
-body.quality-dim       { --quality-h: 0;   --quality-s: 0%;  --quality-l: 26%; }
+body.quality-major     { --quality-h: 40;  --quality-s: 22%; --quality-l: 30%; }
+body.quality-dominant  { --quality-h: 30;  --quality-s: 24%; --quality-l: 28%; }
+body.quality-minor     { --quality-h: 216; --quality-s: 18%; --quality-l: 30%; }
+body.quality-half-dim  { --quality-h: 210; --quality-s: 10%; --quality-l: 26%; }
+body.quality-dim       { --quality-h: 0;   --quality-s: 0%;  --quality-l: 22%; }
 
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; background: var(--bg-deep); color: var(--ink-bright); }
@@ -329,7 +329,7 @@ body.sidebar-collapsed .sidebar-expand-tab { display: flex; align-items: center;
   white-space: nowrap;
 }
 .toolbar-btn:hover { color: var(--ink-bright); background: var(--bg-elev-2); border-color: var(--border-mid); }
-.toolbar-btn.active { color: var(--hl-match); border-color: var(--hl-match-glow); background: rgba(240,185,97,0.05); }
+.toolbar-btn.active { color: var(--hl-match); border-color: var(--hl-match-glow); background: var(--hl-tint); }
 .toolbar-icon { font-style: normal; font-size: 16px; }
 
 /* Circle-of-fifths panel (collapsible) */
@@ -398,21 +398,10 @@ body.sidebar-collapsed .sidebar-expand-tab { display: flex; align-items: center;
 /* ── Large piano — fills bottom portion, left-aligned ───────── */
 .play-keyboard-large {
   flex: 0 0 auto;
-  aspect-ratio: 2900 / 480;
-  max-height: 44vh;
-  overflow: hidden;
   position: relative;
+  padding: 0 16px 14px;
 }
-.play-keyboard-large #play-piano {
-  width: 100%;
-  height: 100%;
-}
-.play-keyboard-large .piano-svg {
-  width: 100%;
-  height: 100%;
-  max-height: none;
-  display: block;
-}
+.play-keyboard-large #play-piano { width: 100%; }
 
 @media (max-width: 860px) {
   .play-room {
@@ -439,7 +428,12 @@ body.sidebar-collapsed .sidebar-expand-tab { display: flex; align-items: center;
   text-align: center;
   padding: 40px;
 }
-/* Drill staff: paper surface — dark ink on cream */
+/* Notation surfaces: VexFlow draws black; recolour to ivory ink on slate */
+:is(.drill-staff-slot, .scale-tile-snippet, .chord-type-tile-snippet, .prog-tile-snippet) svg [stroke]:not([stroke="none"]) { stroke: var(--paper-ink); }
+:is(.drill-staff-slot, .scale-tile-snippet, .chord-type-tile-snippet, .prog-tile-snippet) svg [fill]:not([fill="none"]) { fill: var(--paper-ink); }
+:is(.drill-staff-slot, .scale-tile-snippet, .chord-type-tile-snippet, .prog-tile-snippet) svg text { fill: var(--paper-ink); }
+:is(.drill-staff-slot, .scale-tile-snippet, .chord-type-tile-snippet, .prog-tile-snippet) svg path:not([fill="none"]) { fill: var(--paper-ink); }
+:is(.drill-staff-slot, .scale-tile-snippet, .chord-type-tile-snippet, .prog-tile-snippet) svg .vf-notehead:is(.vf-playing, .vf-match) path { fill: inherit !important; }
 .drill-staff-slot svg {
   display: block;
   margin: 0 auto;
@@ -467,7 +461,7 @@ body.sidebar-collapsed .sidebar-expand-tab { display: flex; align-items: center;
   font-size: 24px;
 }
 .chord-label.chord-label-match {
-  fill: #d18a1f;
+  fill: var(--brass-bright);
   text-shadow: 0 0 6px var(--hl-match-glow);
 }
 
@@ -489,43 +483,195 @@ body.sidebar-collapsed .sidebar-expand-tab { display: flex; align-items: center;
 .vf-notehead.vf-playing.pc-10 { fill: var(--pc-10) !important; }
 .vf-notehead.vf-playing.pc-11 { fill: var(--pc-11) !important; }
 .vf-notehead.vf-match {
-  fill: #d18a1f !important;
+  fill: var(--brass-bright) !important;
   filter: drop-shadow(0 0 4px var(--hl-match-glow));
 }
 
 /* ────────────────────────────────────────────────────────────
-   Piano keyboard SVG
+   Piano keyboard — 88 keys, zoomable, beginner helper labels
    ──────────────────────────────────────────────────────────── */
-.piano-svg {
+.kbd {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
   width: 100%;
-  max-height: 240px;
+}
+.kbd-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+.kbd-caption {
+  font-size: 15px;
+  color: var(--ink-mid);
+  min-height: 22px;
+}
+.kbd-caption b { color: var(--ink-bright); font-weight: 600; }
+.kbd-caption .notes { font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.04em; color: var(--slate-soft); }
+.kbd-caption .step { color: var(--ink-dim); font-size: 13px; margin-left: 8px; }
+
+.kbd-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.kbd-group {
+  display: inline-flex;
+  background: var(--bg-elev-1);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.kbd-btn {
+  min-width: 36px;
+  height: 34px;
+  padding: 0 10px;
+  background: transparent;
+  border: none;
+  border-right: 1px solid var(--border-subtle);
+  color: var(--ink-mid);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.03em;
+  transition: color 150ms ease, background 150ms ease;
+}
+.kbd-btn:last-child { border-right: none; }
+.kbd-btn:hover { color: var(--ink-bright); background: var(--bg-elev-2); }
+.kbd-btn.active { color: var(--brass-bright); background: var(--hl-tint); }
+.kbd-btn[data-act="left"], .kbd-btn[data-act="right"], .kbd-btn[data-act="in"], .kbd-btn[data-act="out"] { font-size: 16px; }
+
+.kbd-select-wrap { display: inline-flex; align-items: center; gap: 6px; }
+.kbd-tool-label { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-dim); }
+.kbd-select {
+  height: 34px;
+  background: var(--bg-elev-1);
+  color: var(--ink-bright);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  padding: 0 8px;
+  font-family: var(--font-body);
+  font-size: 13px;
+}
+.kbd-select option { background: #1a1b1e; }
+
+.kbd-stage {
+  position: relative;
+  width: 100%;
+  height: 160px;                      /* JS sets the real height */
+  transition: height 200ms ease;
+  border-radius: 6px;
+  background: #0a0b0c;
+  box-shadow: inset 0 6px 10px -6px rgba(0, 0, 0, 0.9);
+  overflow: hidden;
+  touch-action: pan-y;
+}
+.kbd .piano-svg {
   display: block;
+  width: 100%;
+  height: 100%;
+  max-height: none;
 }
+
+/* Keys */
 .kb-white {
-  fill: #efe9d8;
-  stroke: #5e574b;
-  stroke-width: 1.2;
-  transition: fill 90ms ease, filter 200ms ease;
+  fill: url(#kbW);
+  stroke: #0d0d0f;
+  stroke-width: 2;
+  transition: fill 90ms ease, filter 220ms ease;
 }
-/* Uniform soft blue for any playing key — colour stays consistent
-   so the background gradient does all the pitch-class colour work */
-.kb-white.playing { fill: #8ec5f5; filter: drop-shadow(0 0 8px rgba(100,180,250,0.55)); }
-.kb-white.match   { fill: var(--hl-match); filter: drop-shadow(0 0 8px var(--hl-match-glow)); }
-
 .kb-black {
-  fill: #1a1812;
-  stroke: #0a0808;
-  stroke-width: 1.2;
-  transition: fill 90ms ease, filter 200ms ease;
+  fill: url(#kbB);
+  stroke: #050506;
+  stroke-width: 1.5;
+  transition: fill 90ms ease, filter 220ms ease;
 }
-.kb-black.playing { fill: #4a96e8; filter: drop-shadow(0 0 6px rgba(74,150,232,0.65)); }
-.kb-black.match   { fill: var(--hl-match); filter: drop-shadow(0 0 6px var(--hl-match-glow)); }
+.kb-white.target { fill: var(--slate-soft); }
+.kb-black.target { fill: var(--slate-deep); }
 
+.kb-white.playing { fill: var(--brass); filter: drop-shadow(0 0 10px var(--brass-glow)); }
+.kb-black.playing { fill: #a8884e;      filter: drop-shadow(0 0 8px var(--brass-glow)); }
+.kb-white.match   { fill: var(--brass-bright); filter: drop-shadow(0 0 16px var(--brass-glow)) drop-shadow(0 0 4px var(--brass-glow)); }
+.kb-black.match   { fill: var(--brass-bright); filter: drop-shadow(0 0 14px var(--brass-glow)); }
+
+/* Labels — size comes from --kb-fs (screen px converted to SVG units) */
+.kb-marks { pointer-events: none; }
 .kb-label {
   font-family: var(--font-mono);
-  font-size: 14px;
-  fill: var(--ink-faint);
+  font-size: var(--kb-fs, 14px);
+  font-weight: 500;
   pointer-events: none;
+}
+.kb-label.on-white { fill: #6d685f; }
+.kb-label.on-black { fill: #9a958a; }
+.kb-label.mid-c { fill: #3d3a35; font-weight: 700; }
+.kb-label.lit.on-white { fill: #1b1a17; font-weight: 700; }
+.kb-label.lit.on-black { fill: #f3efe6; font-weight: 700; }
+
+.kb-marker { opacity: 0; transition: opacity 160ms ease; }
+.kb-marker.on { opacity: 1; }
+.kb-marker circle { fill: var(--slate); stroke: rgba(0, 0, 0, 0.35); stroke-width: 2; transition: fill 120ms ease; }
+.kb-marker.hit circle { fill: #2b2417; }
+.kb-marker text {
+  fill: #ffffff;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: var(--kb-fs-mark, 16px);
+}
+.kb-marker.hit text { fill: var(--brass-bright); }
+
+/* Edge tabs: held notes outside the visible range */
+.kbd-edge {
+  position: absolute;
+  top: 8px;
+  z-index: 2;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 13px;
+  border: 1px solid var(--brass-glow);
+  background: rgba(20, 18, 14, 0.88);
+  color: var(--brass-bright);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  box-shadow: 0 0 12px var(--brass-glow);
+}
+.kbd-edge-l { left: 8px; }
+.kbd-edge-r { right: 8px; }
+.kbd-edge[hidden] { display: none; }
+
+/* Minimap */
+.kbd-map {
+  height: 18px;
+  cursor: grab;
+  border-radius: 4px;
+  overflow: hidden;
+  opacity: 0.9;
+  touch-action: none;
+}
+.kbd-map:active { cursor: grabbing; }
+.kbd-map.is-full { display: none; }
+.kbd-map svg { width: 100%; height: 100%; display: block; }
+.mk-white { fill: #58564f; stroke: #1b1b1d; stroke-width: 14; }
+.mk-black { fill: #1b1b1d; }
+.mk-white.tgt, .mk-black.tgt { fill: var(--slate); }
+.mk-white.on, .mk-black.on { fill: var(--brass-bright); }
+.mk-window { fill: rgba(255, 250, 240, 0.12); stroke: var(--brass); stroke-width: 22; }
+
+/* Legend */
+.kbd-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  align-items: center;
+  font-size: 13px;
+  color: var(--ink-mid);
+}
+.kbd-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.kbd-legend .sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.sw-target  { background: var(--slate); }
+.sw-playing { background: var(--brass); }
+.sw-match   { background: var(--brass-bright); box-shadow: 0 0 8px var(--brass-glow); }
+.kbd-legend-tip { color: var(--ink-dim); font-size: 12px; }
+
+@media (max-width: 720px) {
+  .kbd-tool-label, .kbd-btn[data-act="middle"], .kbd-legend-tip { display: none; }
 }
 
 /* ────────────────────────────────────────────────────────────
@@ -750,7 +896,7 @@ body.sidebar-collapsed .sidebar-expand-tab { display: flex; align-items: center;
 .circle-toggle.active {
   color: var(--hl-match);
   border-color: var(--hl-match-glow);
-  background: rgba(240, 185, 97, 0.05);
+  background: var(--hl-tint);
 }
 .circle-glyph { font-size: 18px; line-height: 1; }
 
@@ -830,7 +976,7 @@ body.sidebar-collapsed .sidebar-expand-tab { display: flex; align-items: center;
 .drill-staff-slot {
   background: var(--paper);
   border-radius: var(--radius-lg);
-  padding: 14px 10px 4px;
+  padding: 24px 10px 4px;
   box-shadow: 0 4px 24px rgba(0,0,0,0.4), inset 0 0 0 1px var(--paper-edge);
   min-height: 180px;
   margin-bottom: 16px;
@@ -839,11 +985,7 @@ body.sidebar-collapsed .sidebar-expand-tab { display: flex; align-items: center;
 
 .drill-keyboard-slot {
   width: 100%;
-  max-width: 1000px;
   margin: 0 auto;
-}
-.drill-keyboard-slot .piano-svg {
-  max-height: 180px;
 }
 
 /* Cycle controls / key bar */
@@ -873,7 +1015,7 @@ body.sidebar-collapsed .sidebar-expand-tab { display: flex; align-items: center;
 .key-pill:hover { color: var(--ink-bright); border-color: var(--border-mid); }
 .key-pill.active {
   color: var(--hl-match);
-  background: rgba(240, 185, 97, 0.08);
+  background: var(--hl-tint);
   border-color: var(--hl-match-glow);
 }
 
@@ -987,7 +1129,7 @@ body.sidebar-collapsed .sidebar-expand-tab { display: flex; align-items: center;
   transition: all 180ms ease;
 }
 .tag-pill:hover { color: var(--ink-bright); }
-.tag-pill.active { color: var(--hl-match); background: rgba(240, 185, 97, 0.08); border-color: var(--hl-match-glow); }
+.tag-pill.active { color: var(--hl-match); background: var(--hl-tint); border-color: var(--hl-match-glow); }
 
 .video-grid {
   display: grid;

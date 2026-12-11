@@ -55,8 +55,12 @@ explicitly deferred multiple times.
   sustain pedal. Used for atmospheric energy.
 - `energy.js` — drives `--energy` CSS variable from played velocities;
   decays exponentially; sets quality classes on `<body>`.
-- `keyboard.js` — SVG piano. Two states: `.playing` (blue), `.match` (amber).
-  No "wrong" state.
+- `keyboard.js` — full 88-key SVG piano (A0–C8, the P-45's range), zoomable
+  (2 oct / 4 oct / 88, ± zoom, octave pan, minimap). States: `.target` (slate —
+  what the drill asks for), `.playing` (brass glow), `.match` (bright brass).
+  Beginner "Helper" labels: target keys show note name + role (R 3 5 7 or
+  scale degree), held keys show their name, every C is marked. Letter-correct
+  spelling helpers (`chordTargets`, `scaleTargets`). No "wrong" state.
 - `notation.js` — VexFlow integration. Renders scales, chord stacks, and
   progressions. Tags noteheads with `data-midi` for highlighting.
 - `metronome.js` — Web Audio brush metronome. The only sound the app makes.
@@ -98,9 +102,14 @@ In silence, energy decays to zero and the canvas settles to almost-black.
 
 ## Aesthetic
 
-"A private practice room at night." Almost-black canvas (`#08080d`).
-Engraved-paper notation surface (`#f4ecd8`). Cormorant Garamond display.
-Inter Tight body. JetBrains Mono UI. Frosted-glass sidebar.
+"A private practice room at night." Graphite canvas (`#0f1012`), one accent
+(brass `#c7a462`) and one helper colour (slate `#7a8fab`, for "play this").
+Notation sits on a dark slate surface with ivory ink. Pitch-class rainbow
+retired; the background drift uses muted brass/slate/sage tones.
+Cormorant Garamond display. Inter Tight body. JetBrains Mono UI.
+
+The user is a beginner: the keyboard always shows what to play, names the
+notes, and says each note's job. Keep prompts in plain words.
 
 ## Deferred (don't add unless asked)
 

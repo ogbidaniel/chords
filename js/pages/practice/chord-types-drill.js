@@ -47,7 +47,7 @@ const PageChordTypesDrill = (() => {
     notation = Notation.create({ container: shell.staffContainer });
     keyboard = Keyboard.create({
       container: shell.keyboardContainer,
-      low: 36, high: 84,
+      low: 48, high: 84,
       onPress: m => MIDI.virtualNoteOn(m),
       onRelease: m => MIDI.virtualNoteOff(m),
     });
@@ -107,6 +107,15 @@ const PageChordTypesDrill = (() => {
     if (chordType === 'm7') keySig = Theory.keySignature(currentPc, 'natural-minor');
     else keySig = Theory.keySignature(currentPc, 'major');
     notation.renderChord(currentPc, chordType, 4, keySig);
+
+    // Show the chord on the keys: which notes, and each note's job (R 3 5 7)
+    if (keyboard) {
+      const midis = Theory.chordMidi(currentPc, chordType, 4);
+      const tg = Keyboard.chordTargets(midis, currentPc, Theory.preferFlat(currentPc));
+      const name = tg[0].name + Theory.CHORD_TYPES[chordType].label;
+      keyboard.setTargets(tg);
+      keyboard.setCaption(Keyboard.playCaption(name, tg, 'any order, any octave'));
+    }
 
     if (circle) {
       const mode = (chordType === 'm7') ? 'minor' : 'major';
