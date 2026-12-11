@@ -1,0 +1,28 @@
+version: 1
+# AWS Amplify Hosting — static site, no build step.
+# Connect this repo in the Amplify console (Host web app → GitHub → main);
+# every push to main redeploys.
+frontend:
+  phases:
+    build:
+      commands:
+        - mkdir -p dist
+        - cp index.html styles.css dist/
+        - cp -r js data dist/
+  artifacts:
+    baseDirectory: dist
+    files:
+      - '**/*'
+  cache:
+    paths: []
+customHeaders:
+  - pattern: '**/*'
+    headers:
+      - key: Cache-Control
+        value: public, max-age=300, must-revalidate
+      - key: X-Content-Type-Options
+        value: nosniff
+      - key: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - key: Permissions-Policy
+        value: midi=*
