@@ -1,0 +1,9 @@
+{
+  "name": "chords",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Jazz piano practice app — static site, no dependencies",
+  "scripts": {
+    "build": "rm -rf dist && mkdir -p dist && cp index.html styles.css dist/ && cp -r js data dist/"
+  }
+}

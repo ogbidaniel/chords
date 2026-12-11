@@ -4,11 +4,12 @@ version: 1
 # every push to main redeploys.
 frontend:
   phases:
+    preBuild:
+      commands:
+        - npm install
     build:
       commands:
-        - mkdir -p dist
-        - cp index.html styles.css dist/
-        - cp -r js data dist/
+        - npm run build
   artifacts:
     baseDirectory: dist
     files:
