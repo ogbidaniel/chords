@@ -11,6 +11,8 @@
             <span class="brand-sub mono">a practice room</span>
           </div>
           <nav class="sidebar-nav">
+            <a class="nav-link" href="#/" data-route="/">Home</a>
+            <a class="nav-link" href="#/path" data-route="/path">Your path</a>
             <a class="nav-link" href="#/play" data-route="/play">Play</a>
             <a class="nav-link" href="#/practice" data-route="/practice">Practice</a>
             <a class="nav-link" href="#/book" data-route="/book">Book</a>
@@ -58,7 +60,9 @@
   }
 
   function registerRoutes() {
-    Router.register('/', (p, m) => Router.go('/play'));
+    Router.register('/', PageHome.render);
+    Router.register('/path', PagePath.render);
+    Router.register('/path/:id', PagePathDrill.render);
     Router.register('/play', PagePlay.render);
     Router.register('/practice', PagePracticeLanding.render);
     Router.register('/practice/scales', PageScalesHub.render);
@@ -75,7 +79,7 @@
       // Highlight nav link
       document.querySelectorAll('.nav-link').forEach(a => {
         const r = a.dataset.route;
-        a.classList.toggle('active', path === r || path.startsWith(r + '/'));
+        a.classList.toggle('active', r === '/' ? path === '/' : (path === r || path.startsWith(r + '/')));
       });
       // Close mobile sidebar
       document.getElementById('sidebar').classList.remove('open');

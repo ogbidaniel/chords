@@ -11,6 +11,11 @@ const PagePracticeLanding = (() => {
           <p class="hub-lede">Pick a focus. Sheet music shows the prompt. The keyboard listens.</p>
         </header>
 
+        <a class="path-banner" href="#/path">
+          <span class="cell-eyebrow mono">Not sure what to practise?</span>
+          <span class="display">Follow your path — ${Journey.current().title} →</span>
+        </a>
+
         ${history.length > 0 ? `
           <section class="hub-continue">
             <p class="cell-eyebrow mono">Continue where you left off</p>

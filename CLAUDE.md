@@ -26,9 +26,14 @@ philosophy is:
 
 - The notation **is** the prompt
 - The user plays freely against it
-- Notes that match the expected notation light up amber
+- Notes that match the expected notation light up brass
 - Notes that don't match still play, just don't get a special color
-- No "advance when correct" gating, ever
+- No gating: nothing is ever locked behind getting something right
+
+**Exception the user asked for (Dec 2026): Your path.** Path drills follow
+along — playing the shown chord moves to the next one, and finished loops
+COUNT toward milestones. Still no wrong state: other notes just don't count.
+Every phase and milestone stays open; the path only recommends an order.
 
 If you find yourself adding a "wrong" state, an error indicator, or anything
 that judges the user's playing — stop. That's not what this app is.
@@ -55,6 +60,11 @@ explicitly deferred multiple times.
   sustain pedal. Used for atmospheric energy.
 - `energy.js` — drives `--energy` CSS variable from played velocities;
   decays exponentially; sets quality classes on `<body>`.
+- `journey.js` — PianoPig's chord journey: 6 phases → milestones (a chord
+  loop × 12 keys × N reps). Matching (pitch classes + lowest note for
+  inversions, rootless, optional 5th), progress in localStorage
+  (`journey.v1`), daily cap of 4 keys per milestone so each spans ~3 days,
+  streak and stats.
 - `keyboard.js` — full 88-key SVG piano (A0–C8, the P-45's range), zoomable
   (2 oct / 4 oct / 88, ± zoom, octave pan, minimap). States: `.target` (slate —
   what the drill asks for), `.playing` (brass glow), `.match` (bright brass).
@@ -70,6 +80,19 @@ explicitly deferred multiple times.
   highlight + transient pulse.
 - `components/drill-shell.js` — shared chrome for all drill pages.
 
+## The light engine (`atmosphere.js`)
+
+Two full-screen canvases behind the UI. Glow layer (redrawn every frame):
+mood wash + one light per sounding note at its spot on the 88 (higher notes
+higher; bass adds a low swell). Trail layer (slow fade): sparks thrown up by
+each attack and ribbons joining notes played in quick succession. Chord
+changes open bloom rings (more for richer chords). Hues follow the circle of
+fifths, leaning toward the chord's temperature: major warm gold, minor cool
+blue, dominant hot orange, half-dim/dim violet, sus teal. Intensity follows
+speed, velocity and range, so skilled playing makes richer light. The
+keyboard itself stays calm (brass/slate). `Atmosphere.celebrate()` bursts on
+loops/milestones; `getMood()` / `onMood()` feed the home page.
+
 ## Pages
 
 Pages live in `js/pages/`. Each page is an IIFE returning `{ render }`.
@@ -78,7 +101,10 @@ The drill pages all use `DrillShell` for consistent chrome.
 ## Routes
 
 ```
-/play                                      Play home
+/                                          Home (welcome, live mood, path status)
+/path                                      Your path (phases + milestones)
+/path/:id                                  Milestone drill
+/play                                      Free play
 /practice                                  Landing
 /practice/scales                           Scales hub
 /practice/scales/:mode/:key                Scale drill
@@ -98,7 +124,8 @@ velocities globally and writes `--energy` (0..1) to `<body>`. Drift opacity
 scales with energy. Quality-mapped colors come from chord detection
 (major=amber, dominant=orange, minor=blue/violet, half-dim=greyish-blue).
 
-In silence, energy decays to zero and the canvas settles to almost-black.
+In silence, energy decays to zero and the canvas settles to almost-black
+(see "The light engine" above for the current renderer).
 
 ## Aesthetic
 

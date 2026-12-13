@@ -19,8 +19,9 @@ const PracticeHistory = (() => {
   // Only count drill leaves, not hub pages.
   // Drill paths: /practice/scales/major/0, /practice/chord-types/maj7, /practice/progressions/jazz/blue-bossa
   function isDrillPath(path) {
-    if (!path.startsWith('/practice/')) return false;
     const parts = path.split('/').filter(Boolean);
+    if (parts.length === 2 && parts[0] === 'path') return true;   // /path/:milestone
+    if (!path.startsWith('/practice/')) return false;
     // /practice/scales/major/0 → 4 parts
     // /practice/chord-types/maj7 → 3 parts
     // /practice/progressions/jazz/blue-bossa → 4 parts
